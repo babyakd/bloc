@@ -35,6 +35,25 @@ import 'package:provider/provider.dart';
 ///  child: ChildA(),
 ///);
 /// ```
+///
+/// Use `BlocProvider` for blocs and cubits. `RepositoryProvider` does not
+/// subscribe to the state stream, so a widget using `context.select` can
+/// read the initial state and miss subsequent updates.
+///
+/// For example, share an existing cubit with `BlocProvider.value` so the
+/// text updates when the count changes.
+///
+/// ```dart
+/// BlocProvider.value(
+///   value: counter,
+///   child: Builder(
+///     builder: (context) {
+///       final count = context.select((CounterCubit cubit) => cubit.state);
+///       return Text('$count');
+///     },
+///   ),
+/// );
+/// ```
 /// {@endtemplate}
 class RepositoryProvider<T> extends Provider<T> {
   /// {@macro repository_provider}
